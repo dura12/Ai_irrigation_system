@@ -1,0 +1,32 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Frontend build artifacts
+node_modules/
+dist/
+build/
+
+# Logs & OS clutter
+logs/
+*.log
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
