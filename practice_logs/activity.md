@@ -9,3 +9,4 @@
 - `2024-12-09T11:44:59+03:00` seq=0024 status=ok note="daily soil telemetry sanity check"
 - `2024-12-09T21:04:38+03:00` seq=0026 status=ok note="Socket.IO reconnect backoff test"
 - `2024-12-10T10:59:40+03:00` seq=0027 status=ok note="daily soil telemetry sanity check"
+- `2024-12-10T11:44:35+03:00` seq=0028 status=ok note="LightGBM feature scaling verification"
