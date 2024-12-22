@@ -1,1 +1,2 @@
 timestamp=2024-12-22T10:27:13+03:00 seq=65 topic="weather API payload normalization notes" soil_moisture=41.03% air_temp=19.78C
+timestamp=2024-12-22T22:45:19+03:00 seq=69 topic="evapotranspiration estimate calculation" soil_moisture=50.01% air_temp=21.7C
