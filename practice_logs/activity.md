@@ -35,3 +35,4 @@
 - `2024-12-31T20:29:15+03:00` seq=0088 status=ok note="daily soil telemetry sanity check"
 - `2025-01-02T08:59:48+03:00` seq=0089 status=ok note="daily soil telemetry sanity check"
 - `2025-01-03T14:35:42+03:00` seq=0097 status=ok note="daily soil telemetry sanity check"
+- `2025-01-04T19:47:20+03:00` seq=0101 status=ok note="LightGBM feature scaling verification"
