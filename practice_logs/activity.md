@@ -102,3 +102,4 @@
 - `2025-02-24T15:01:31+03:00` seq=0266 status=ok note="Socket.IO reconnect backoff test"
 - `2025-02-27T15:45:31+03:00` seq=0273 status=ok note="LightGBM feature scaling verification"
 - `2025-02-27T19:01:05+03:00` seq=0275 status=ok note="Socket.IO reconnect backoff test"
+- `2025-02-28T11:23:30+03:00` seq=0276 status=ok note="daily soil telemetry sanity check"
