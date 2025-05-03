@@ -169,3 +169,4 @@
 - `2025-04-30T20:21:15+03:00` seq=0460 status=ok note="Socket.IO reconnect backoff test"
 - `2025-05-02T09:35:13+03:00` seq=0461 status=ok note="daily soil telemetry sanity check"
 - `2025-05-02T21:52:55+03:00` seq=0463 status=ok note="daily soil telemetry sanity check"
+- `2025-05-03T08:17:54+03:00` seq=0464 status=ok note="Socket.IO reconnect backoff test"
