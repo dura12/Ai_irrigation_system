@@ -1,1 +1,2 @@
 timestamp=2025-05-15T09:06:47+03:00 seq=492 topic="weather API payload normalization notes" soil_moisture=64.93% air_temp=26.63C
+timestamp=2025-05-15T21:35:03+03:00 seq=495 topic="evapotranspiration estimate calculation" soil_moisture=30.05% air_temp=24.32C
