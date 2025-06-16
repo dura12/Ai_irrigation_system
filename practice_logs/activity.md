@@ -214,3 +214,4 @@
 - `2025-06-15T17:37:42+03:00` seq=0580 status=ok note="LightGBM feature scaling verification"
 - `2025-06-15T18:09:58+03:00` seq=0581 status=ok note="LightGBM feature scaling verification"
 - `2025-06-15T22:41:44+03:00` seq=0583 status=ok note="LightGBM feature scaling verification"
+- `2025-06-16T09:19:35+03:00` seq=0584 status=ok note="Socket.IO reconnect backoff test"
