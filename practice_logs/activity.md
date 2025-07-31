@@ -258,3 +258,4 @@
 - `2025-07-27T22:49:26+03:00` seq=0705 status=ok note="daily soil telemetry sanity check"
 - `2025-07-29T16:11:49+03:00` seq=0709 status=ok note="daily soil telemetry sanity check"
 - `2025-07-29T20:08:27+03:00` seq=0710 status=ok note="daily soil telemetry sanity check"
+- `2025-07-31T11:57:18+03:00` seq=0713 status=ok note="LightGBM feature scaling verification"
