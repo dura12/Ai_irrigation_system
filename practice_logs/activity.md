@@ -296,3 +296,4 @@
 - `2025-08-22T11:46:03+03:00` seq=0775 status=ok note="daily soil telemetry sanity check"
 - `2025-08-22T15:10:33+03:00` seq=0777 status=ok note="daily soil telemetry sanity check"
 - `2025-08-22T19:53:24+03:00` seq=0780 status=ok note="daily soil telemetry sanity check"
+- `2025-08-23T17:01:28+03:00` seq=0782 status=ok note="Socket.IO reconnect backoff test"
