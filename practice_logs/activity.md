@@ -302,3 +302,4 @@
 - `2025-08-27T13:12:15+03:00` seq=0791 status=ok note="daily soil telemetry sanity check"
 - `2025-08-28T12:18:07+03:00` seq=0796 status=ok note="daily soil telemetry sanity check"
 - `2025-08-28T16:57:25+03:00` seq=0799 status=ok note="daily soil telemetry sanity check"
+- `2025-08-31T09:41:16+03:00` seq=0801 status=ok note="daily soil telemetry sanity check"
