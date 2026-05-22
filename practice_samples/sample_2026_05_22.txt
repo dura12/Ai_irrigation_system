@@ -1,2 +1,3 @@
 timestamp=2026-05-22T16:30:45+03:00 seq=1592 topic="weather API payload normalization notes" soil_moisture=50.31% air_temp=21.91C
 timestamp=2026-05-22T17:42:23+03:00 seq=1593 topic="weather API payload normalization notes" soil_moisture=22.24% air_temp=32.02C
+timestamp=2026-05-22T21:07:06+03:00 seq=1595 topic="weather API payload normalization notes" soil_moisture=26.66% air_temp=24.86C
