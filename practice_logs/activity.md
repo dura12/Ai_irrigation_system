@@ -653,3 +653,4 @@
 - `2026-07-21T19:13:37+03:00` seq=1778 status=ok note="daily soil telemetry sanity check"
 - `2026-07-21T21:10:41+03:00` seq=1779 status=ok note="daily soil telemetry sanity check"
 - `2026-07-22T08:08:36+03:00` seq=1780 status=ok note="daily soil telemetry sanity check"
+- `2026-07-22T11:37:10+03:00` seq=1781 status=ok note="LightGBM feature scaling verification"
