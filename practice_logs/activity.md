@@ -674,3 +674,4 @@
 - `2026-08-05T10:44:10+03:00` seq=1830 status=ok note="LightGBM feature scaling verification"
 - `2026-08-05T11:06:13+03:00` seq=1831 status=ok note="daily soil telemetry sanity check"
 - `2026-08-06T10:51:05+03:00` seq=1835 status=ok note="LightGBM feature scaling verification"
+- `2026-08-06T18:30:59+03:00` seq=1837 status=ok note="Socket.IO reconnect backoff test"
