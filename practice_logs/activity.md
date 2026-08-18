@@ -685,3 +685,4 @@
 - `2026-08-14T12:32:18+03:00` seq=1862 status=ok note="Socket.IO reconnect backoff test"
 - `2026-08-17T19:57:37+03:00` seq=1869 status=ok note="Socket.IO reconnect backoff test"
 - `2026-08-18T09:43:44+03:00` seq=1871 status=ok note="Socket.IO reconnect backoff test"
+- `2026-08-18T11:14:51+03:00` seq=1872 status=ok note="LightGBM feature scaling verification"
