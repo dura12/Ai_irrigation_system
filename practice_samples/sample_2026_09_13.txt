@@ -1,1 +1,2 @@
 timestamp=2026-09-13T12:08:08+03:00 seq=1951 topic="weather API payload normalization notes" soil_moisture=33.03% air_temp=32.16C
+timestamp=2026-09-13T19:33:53+03:00 seq=1952 topic="evapotranspiration estimate calculation" soil_moisture=46.63% air_temp=20.41C
