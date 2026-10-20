@@ -740,3 +740,4 @@
 - `2026-10-15T19:33:02+03:00` seq=2056 status=ok note="LightGBM feature scaling verification"
 - `2026-10-16T11:14:34+03:00` seq=2058 status=ok note="LightGBM feature scaling verification"
 - `2026-10-16T16:24:12+03:00` seq=2059 status=ok note="LightGBM feature scaling verification"
+- `2026-10-20T13:44:42+03:00` seq=2062 status=ok note="Socket.IO reconnect backoff test"
