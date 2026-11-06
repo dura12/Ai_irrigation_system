@@ -755,3 +755,4 @@
 - `2026-10-29T20:21:22+03:00` seq=2095 status=ok note="Socket.IO reconnect backoff test"
 - `2026-11-03T16:46:25+03:00` seq=2102 status=ok note="LightGBM feature scaling verification"
 - `2026-11-04T14:08:21+03:00` seq=2106 status=ok note="daily soil telemetry sanity check"
+- `2026-11-06T15:31:25+03:00` seq=2111 status=ok note="Socket.IO reconnect backoff test"
