@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaMind AI — Smart Irrigation Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" defer></script>
+  <script type="module" src="/assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2.5C12 2.5 5.5 10.2 5.5 15a6.5 6.5 0 0 0 13 0c0-4.8-6.5-12.5-6.5-12.5z" />
+            <path d="M9.5 15.5a2.5 2.5 0 0 0 2.5 2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">AquaMind AI</span>
+          <span class="brand-sub">Precision Irrigation Telemetry &amp; LightGBM Engine</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="status-pill" id="health-pill" title="Backend &amp; ML Model Readiness">
+          <span class="dot dot-muted"></span>
+          <span id="health-text">Checking API…</span>
+        </div>
+        <div class="status-pill" id="socket-pill" title="Real-Time Socket.IO Stream">
+          <span class="dot dot-muted"></span>
+          <span id="socket-text">Offline</span>
+        </div>
+        <button class="btn btn-ghost btn-icon" id="theme-toggle" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+        </button>
+        <div id="auth-area">
+          <button class="btn btn-primary" id="open-auth-btn">Sign In</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Auth Banner when signed out -->
+    <section class="notice-banner" id="auth-banner" hidden>
+      <div class="notice-content">
+        <strong>Guest Mode Active:</strong> You can run live LightGBM predictions and submit sensor readings right away. Sign in or create an account to unlock real-time Socket.IO streaming, historical analytics, and fleet logs.
+      </div>
+      <button class="btn btn-primary btn-sm" id="banner-signin-btn">Sign In / Register</button>
+    </section>
+
+    <!-- Decision Hero + Stats Summary -->
+    <section class="hero-grid">
+      <article class="card decision-card" id="decision-card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">AI Irrigation Advisory</span>
+            <h1 class="decision-title" id="decision-title">Awaiting Telemetry</h1>
+          </div>
+          <span class="badge badge-neutral" id="decision-badge">STANDBY</span>
+        </div>
+        <p class="decision-desc" id="decision-desc">
+          Run the interactive LightGBM simulator below or stream IoT readings to generate real-time irrigation recommendations.
+        </p>
+        <div class="decision-meta">
+          <div class="meta-item">
+            <span class="meta-label">Model Confidence</span>
+            <strong class="meta-value mono" id="decision-confidence">—</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Working Sensors</span>
+            <strong class="meta-value mono" id="decision-sensors">—</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Last Updated</span>
+            <strong class="meta-value mono" id="decision-updated">—</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="card summary-card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Fleet Analytics</span>
+            <h2 class="card-title">System Performance</h2>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="refresh-btn" title="Refresh dashboard">Refresh</button>
+        </div>
+        <div class="summary-body">
+          <div class="ring-wrap" aria-label="Irrigation Activation Rate">
+            <svg viewBox="0 0 120 120" class="ring-svg">
+              <circle class="ring-bg" cx="60" cy="60" r="48" />
+              <circle class="ring-fg" id="rate-ring" cx="60" cy="60" r="48" stroke-dasharray="301.59" stroke-dashoffset="301.59" />
+            </svg>
+            <div class="ring-center">
+              <span class="ring-pct mono" id="stat-rate">0%</span>
+              <span class="ring-sub">Irrigate Rate</span>
+            </div>
+          </div>
+          <div class="summary-stats">
+            <div class="stat-row">
+              <span>Total Telemetry</span>
+              <strong class="mono" id="stat-total">0</strong>
+            </div>
+            <div class="stat-row">
+              <span>Irrigation Cycles</span>
+              <strong class="mono" id="stat-irr-count">0</strong>
+            </div>
+            <div class="stat-row">
+              <span>Avg Soil Moisture</span>
+              <strong class="mono" id="stat-avg-moisture">—</strong>
+            </div>
+            <div class="stat-row">
+              <span>Sensor Fault Events</span>
+              <strong class="mono text-warn" id="stat-faults">0</strong>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Live Sensor KPI Grid -->
+    <section class="kpi-grid" aria-label="Latest Sensor Readings">
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Soil Moisture</span>
+          <span class="kpi-chip chip-teal">Primary</span>
+        </div>
+        <div class="kpi-value mono" id="kpi-soil-moisture">—</div>
+        <div class="kpi-bar"><div class="kpi-fill fill-teal" id="bar-soil-moisture" style="width: 0%"></div></div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Soil Humidity</span>
+          <span class="kpi-chip chip-blue">Subsurface</span>
+        </div>
+        <div class="kpi-value mono" id="kpi-soil-humidity">—</div>
+        <div class="kpi-bar"><div class="kpi-fill fill-blue" id="bar-soil-humidity" style="width: 0%"></div></div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Soil Temp</span>
+          <span class="kpi-chip chip-amber">Zone</span>
+        </div>
+        <div class="kpi-value mono" id="kpi-soil-temp">—</div>
+        <div class="kpi-bar"><div class="kpi-fill fill-amber" id="bar-soil-temp" style="width: 0%"></div></div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Air Temp &amp; Humidity</span>
+          <span class="kpi-chip chip-emerald">Ambient</span>
+        </div>
+        <div class="kpi-value mono" id="kpi-air">—</div>
+        <div class="kpi-sub mono" id="kpi-air-sub">Humidity: —</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Rainfall</span>
+          <span class="kpi-chip chip-indigo">Precip</span>
+        </div>
+        <div class="kpi-value mono" id="kpi-rainfall">—</div>
+        <div class="kpi-sub mono" id="kpi-pressure-sub">Pressure: —</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Wind Speed</span>
+          <span class="kpi-chip chip-neutral">Weather</span>
+        </div>
+        <div class="kpi-value mono" id="kpi-wind">—</div>
+        <div class="kpi-sub mono" id="kpi-time-sub">Cycle Hour: —</div>
+      </article>
+    </section>
+
+    <!-- Chart + Interactive ML Simulator -->
+    <section class="workspace-grid">
+      <article class="card chart-card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Telemetry Trends</span>
+            <h2 class="card-title">Recent Moisture, Humidity &amp; Temperature</h2>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><i class="swatch swatch-teal"></i>Soil Moisture</span>
+            <span class="legend-item"><i class="swatch swatch-blue"></i>Soil Humidity</span>
+            <span class="legend-item"><i class="swatch swatch-amber"></i>Air Temp</span>
+          </div>
+        </div>
+        <div class="chart-stage" id="telemetry-chart">
+          <div class="chart-empty">Sign in or ingest readings to visualize telemetry trends.</div>
+        </div>
+      </article>
+
+      <article class="card simulator-card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">LightGBM Interactive Sandbox</span>
+            <h2 class="card-title">AI Prediction &amp; Sensor Simulator</h2>
+          </div>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="chip-btn" data-preset="arid">Arid Midday</button>
+          <button type="button" class="chip-btn" data-preset="optimal">Optimal Morning</button>
+          <button type="button" class="chip-btn" data-preset="rain">Heavy Rain</button>
+          <button type="button" class="chip-btn" data-preset="fault">Sensor Fault</button>
+        </div>
+
+        <form id="sim-form" class="sim-form">
+          <div class="sim-grid">
+            <label class="field">
+              <span>Soil Moisture (%) <strong class="mono" id="val-Soil_Moisture">35</strong></span>
+              <input type="range" name="Soil_Moisture" min="0" max="100" step="0.5" value="35" />
+            </label>
+            <label class="field">
+              <span>Soil Humidity (%) <strong class="mono" id="val-Soil_Humidity">45</strong></span>
+              <input type="range" name="Soil_Humidity" min="0" max="100" step="0.5" value="45" />
+            </label>
+            <label class="field">
+              <span>Zone Temp (°C) <strong class="mono" id="val-Temperature">28</strong></span>
+              <input type="range" name="Temperature" min="0" max="50" step="0.5" value="28" />
+            </label>
+            <label class="field">
+              <span>Air Temp (°C) <strong class="mono" id="val-Air_temperature_C">29</strong></span>
+              <input type="range" name="Air_temperature_C" min="0" max="50" step="0.5" value="29" />
+            </label>
+            <label class="field">
+              <span>Air Humidity (%) <strong class="mono" id="val-Air_humidity_">52</strong></span>
+              <input type="range" name="Air_humidity_" min="0" max="100" step="0.5" value="52" />
+            </label>
+            <label class="field">
+              <span>Rainfall (mm) <strong class="mono" id="val-rainfall">0</strong></span>
+              <input type="range" name="rainfall" min="0" max="100" step="0.5" value="0" />
+            </label>
+            <label class="field">
+              <span>Wind Speed (km/h) <strong class="mono" id="val-Wind_speed_Kmh">10</strong></span>
+              <input type="range" name="Wind_speed_Kmh" min="0" max="80" step="0.5" value="10" />
+            </label>
+            <label class="field">
+              <span>Pressure (kPa) <strong class="mono" id="val-Pressure_KPa">101.3</strong></span>
+              <input type="range" name="Pressure_KPa" min="90" max="110" step="0.1" value="101.3" />
+            </label>
+            <label class="field">
+              <span>Time / Cycle (hr) <strong class="mono" id="val-Time">14</strong></span>
+              <input type="range" name="Time" min="0" max="24" step="1" value="14" />
+            </label>
+          </div>
+
+          <div class="fault-selector">
+            <span class="fault-label">Simulate Offline Sensors:</span>
+            <label class="check-pill"><input type="checkbox" name="faults" value="SM-01" /> SM-01</label>
+            <label class="check-pill"><input type="checkbox" name="faults" value="SH-02" /> SH-02</label>
+            <label class="check-pill"><input type="checkbox" name="faults" value="RAIN-01" /> RAIN-01</label>
+            <label class="check-pill"><input type="checkbox" name="faults" value="ANEM-01" /> ANEM-01</label>
+          </div>
+
+          <div class="sim-actions">
+            <button type="button" class="btn btn-secondary" id="predict-only-btn">Dry-Run AI Predict</button>
+            <button type="submit" class="btn btn-primary" id="ingest-btn">Ingest &amp; Broadcast</button>
+          </div>
+        </form>
+      </article>
+    </section>
+
+    <!-- Historical Telemetry & Fault Monitor -->
+    <section class="bottom-grid">
+      <article class="card table-card">
+        <div class="card-header wrap">
+          <div>
+            <span class="eyebrow">Database Records</span>
+            <h2 class="card-title">Telemetry History</h2>
+          </div>
+          <div class="table-toolbar">
+            <input type="date" id="filter-start" class="input-sm" aria-label="Start date" />
+            <input type="date" id="filter-end" class="input-sm" aria-label="End date" />
+            <button class="btn btn-secondary btn-sm" id="apply-filter-btn">Filter</button>
+            <button class="btn btn-ghost btn-sm" id="clear-filter-btn">Reset</button>
+            <button class="btn btn-ghost btn-sm" id="export-csv-btn">Export CSV</button>
+            <button class="btn btn-danger btn-sm" id="purge-btn" hidden>Purge All</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Recorded</th>
+                <th>Soil Moist.</th>
+                <th>Soil Hum.</th>
+                <th>Air Temp</th>
+                <th>Rain</th>
+                <th>Decision</th>
+                <th>Faults</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <tr><td colspan="8" class="empty-cell">Sign in to inspect persisted telemetry history.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <span class="page-info" id="page-info">Page 1</span>
+          <div class="page-btns">
+            <button class="btn btn-ghost btn-sm" id="prev-page-btn" disabled>Previous</button>
+            <button class="btn btn-ghost btn-sm" id="next-page-btn" disabled>Next</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card faults-card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Hardware Diagnostics</span>
+            <h2 class="card-title">Non-Working Sensor Log</h2>
+          </div>
+        </div>
+        <ul class="fault-list" id="fault-list">
+          <li class="empty-cell">No offline sensors reported yet.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="auth-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="modal-header">
+        <h3 id="auth-modal-title">Sign In to AquaMind</h3>
+        <button class="btn btn-ghost btn-icon" id="close-auth-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="login">Sign In</button>
+        <button class="tab-btn" data-tab="register">Create Account</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" required placeholder="engineer@aquamind.io" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" required minlength="6" placeholder="••••••" />
+        </label>
+        <p class="form-error" id="login-error" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+
+      <form id="register-form" class="auth-form" hidden>
+        <div class="two-col">
+          <label class="field">
+            <span>First Name</span>
+            <input type="text" name="first_name" required placeholder="Dureti" />
+          </label>
+          <label class="field">
+            <span>Last Name</span>
+            <input type="text" name="last_name" placeholder="Ms" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Username</span>
+          <input type="text" name="username" required minlength="2" placeholder="dureti" />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" required placeholder="engineer@aquamind.io" />
+        </label>
+        <label class="field">
+          <span>Password (min 6 chars)</span>
+          <input type="password" name="password" required minlength="6" placeholder="••••••" />
+        </label>
+        <p class="form-error" id="register-error" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+</body>
+</html>
