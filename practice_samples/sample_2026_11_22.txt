@@ -1,2 +1,0 @@
-timestamp=2026-11-22T17:15:36+03:00 seq=2160 topic="evapotranspiration estimate calculation" soil_moisture=48.69% air_temp=22.72C
-timestamp=2026-11-22T18:09:27+03:00 seq=2161 topic="evapotranspiration estimate calculation" soil_moisture=56.75% air_temp=23.07C

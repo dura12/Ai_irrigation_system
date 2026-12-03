@@ -1,1 +1,0 @@
-timestamp=2025-06-10T21:29:28+03:00 seq=561 topic="weather API payload normalization notes" soil_moisture=41.51% air_temp=25.26C

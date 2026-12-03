@@ -27,8 +27,6 @@ Ai_irrigation_system/
 │   ├── index.html              # AquaMind AI Control Center dashboard
 │   ├── css/styles.css          # Dark/Light responsive Precision AgriTech theme
 │   └── js/                     # Modular API client, SVG telemetry charts & Socket.IO UI
-├── scripts/
-│   └── backdate_commits.py     # Safe, repeatable backdated-commit helper for dedicated repos
 └── docker-compose.yml          # PostgreSQL 16 + FastAPI production stack
 ```
 
